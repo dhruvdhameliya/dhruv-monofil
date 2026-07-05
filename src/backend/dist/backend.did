@@ -1,0 +1,563 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UsersByRole = 
+ record {
+   admin: nat;
+   standard: nat;
+   vip: nat;
+   wholesale: nat;
+ };
+type UserRole__1 = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserRole = 
+ variant {
+   Admin;
+   Customer;
+   Employee: EmployeeRole;
+ };
+type UserProfile = 
+ record {
+   addresses: vec Address;
+   createdAt: Timestamp;
+   email: text;
+   id: principal;
+   lastLogin: Timestamp;
+   name: text;
+   phone: text;
+   role: UserRole;
+ };
+type TopSku = 
+ record {
+   productId: text;
+   productName: text;
+   totalQuantity: nat;
+ };
+type Timestamp = int;
+type TierInput = 
+ record {
+   minKg: float64;
+   pricePerKg: float64;
+ };
+type ThemeSettings = 
+ record {
+   accentColor: text;
+   bgType: text;
+   bgValue: text;
+   bodyFont: text;
+   bodySize: nat;
+   cardStyle: text;
+   headingFont: text;
+   headingSize: nat;
+   isDraft: bool;
+   overlayOpacity: float64;
+ };
+type TaxSummary = 
+ record {
+   orderCount: nat;
+   orders: vec TaxOrderLine;
+   totalCGST: nat;
+   totalSGST: nat;
+   totalTax: nat;
+   totalTaxableAmount: nat;
+ };
+type TaxOrderLine = 
+ record {
+   cgst: nat;
+   date: nat;
+   orderId: text;
+   sgst: nat;
+   taxableAmount: nat;
+   totalTax: nat;
+ };
+type SampleStatus = 
+ variant {
+   Delivered;
+   Dispatched;
+   Pending;
+   Processing;
+ };
+type SampleRequestInput = 
+ record {
+   colorCodeRef: opt text;
+   productId: text;
+   shippingAddress: text;
+   targetApplication: text;
+ };
+type SampleRequest = 
+ record {
+   colorCodeRef: opt text;
+   createdAt: Timestamp;
+   customerId: principal;
+   productId: text;
+   requestId: text;
+   shippingAddress: text;
+   status: SampleStatus;
+   targetApplication: text;
+ };
+type Result_9 = 
+ variant {
+   err: text;
+   ok: float64;
+ };
+type Result_8 = 
+ variant {
+   err: text;
+   ok: vec ActiveUserEntry;
+ };
+type Result_7 = 
+ variant {
+   err: text;
+   ok: vec BulkOrderInquiry;
+ };
+type Result_6 = 
+ variant {
+   err: text;
+   ok: vec Notification;
+ };
+type Result_5 = 
+ variant {
+   err: text;
+   ok: record {
+         admin: nat;
+         manager: nat;
+         standard: nat;
+       };
+ };
+type Result_4 = 
+ variant {
+   err: text;
+   ok: vec UserProfile;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: BulkOrderInquiry;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok;
+ };
+type ReorderReminder = 
+ record {
+   daysUntilRunOut: int;
+   lastOrderItems: vec ReorderItem;
+   productName: text;
+ };
+type ReorderProfile = 
+ record {
+   avgOrderIntervalDays: nat;
+   lastOrderItems: vec ReorderItem;
+   predictedRunOutDate: opt nat;
+ };
+type ReorderItem = 
+ record {
+   productId: text;
+   quantity: nat;
+ };
+type ReferralCodeInput = 
+ record {
+   code: text;
+   discountType: DiscountType;
+   discountValue: float64;
+   expiresAt: opt Timestamp;
+   maxUses: opt nat;
+ };
+type ReferralCode = 
+ record {
+   code: text;
+   createdAt: Timestamp;
+   discountType: DiscountType;
+   discountValue: float64;
+   expiresAt: opt Timestamp;
+   id: nat;
+   isActive: bool;
+   maxUses: opt nat;
+   usageCount: nat;
+ };
+type ProductWithTiers = 
+ record {
+   product: Product;
+   tiers: vec BulkPricingTier;
+ };
+type ProductSpecs = 
+ record {
+   color: text;
+   diameter: text;
+   material: text;
+   surfaceFinish: text;
+   tensileStrength: text;
+ };
+type ProductInput = 
+ record {
+   description: text;
+   imageBlobs: vec ExternalBlob;
+   isActive: bool;
+   name: text;
+   pricePerKg: float64;
+   specs: ProductSpecs;
+   stockKg: float64;
+ };
+type ProductId = nat;
+type Product = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   id: ProductId;
+   imageBlobs: vec ExternalBlob;
+   isActive: bool;
+   name: text;
+   pricePerKg: float64;
+   specs: ProductSpecs;
+   stockKg: float64;
+ };
+type PaymentMethod = 
+ variant {
+   BankTransfer;
+   Stripe;
+   UPI: text;
+ };
+type OrderStatus = 
+ variant {
+   CanceledByCustomer;
+   Cancelled;
+   Confirmed;
+   Delivered;
+   Pending;
+   Shipped;
+ };
+type OrderItem = 
+ record {
+   pricePerKg: float64;
+   productId: nat;
+   productName: text;
+   quantityKg: float64;
+ };
+type OrderInput = 
+ record {
+   items: vec OrderItem;
+   paymentMethod: PaymentMethod;
+   referralCode: opt text;
+   shippingAddress: Address;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   customerId: principal;
+   discountAmount: float64;
+   id: OrderId;
+   invoiceUrl: opt text;
+   items: vec OrderItem;
+   paymentMethod: PaymentMethod;
+   qrCodeData: opt text;
+   referralCode: opt text;
+   shippingAddress: Address;
+   status: OrderStatus;
+   totalKg: float64;
+   totalPrice: float64;
+   trackingId: opt text;
+   updatedAt: Timestamp;
+ };
+type Notification = 
+ record {
+   createdAt: Timestamp;
+   id: nat;
+   isRead: bool;
+   message: text;
+   orderId: opt nat;
+   title: text;
+   userId: principal;
+ };
+type InquiryStatus = 
+ variant {
+   Closed;
+   Contacted;
+   Pending;
+ };
+type ExternalBlob = blob;
+type EnhancedDashboardStats = 
+ record {
+   activeUserCount: nat;
+   aov: nat;
+   confirmedOrders: nat;
+   lowStockProducts:
+    vec record {
+          id: nat;
+          name: text;
+          pricePerKg: float64;
+          stockKg: float64;
+        };
+   monthlyRevenue: nat;
+   pendingOrders: nat;
+   previousMonthRevenue: nat;
+   topSkus: vec TopSku;
+   totalOrders: nat;
+   totalProducts: nat;
+   totalRevenue: float64;
+   totalUsers: nat;
+   usersByRole: UsersByRole;
+ };
+type EmployeeRole = 
+ variant {
+   FullAdmin;
+   OrderManager;
+   ProductManager;
+   ViewOnly;
+ };
+type DiscountType = 
+ variant {
+   Fixed;
+   Percentage;
+ };
+type DashboardStats = 
+ record {
+   activeUserCount: nat;
+   confirmedOrders: nat;
+   lowStockProducts:
+    vec record {
+          id: nat;
+          name: text;
+          pricePerKg: float64;
+          stockKg: float64;
+        };
+   pendingOrders: nat;
+   totalOrders: nat;
+   totalProducts: nat;
+   totalRevenue: float64;
+   totalUsers: nat;
+ };
+type ChatThread = 
+ record {
+   customerId: text;
+   customerName: text;
+   lastMessage: text;
+   lastTimestamp: Timestamp;
+   status: text;
+   unreadCount: nat;
+ };
+type ChatStatus = 
+ variant {
+   AdminRequired;
+   BotActive;
+   Resolved;
+ };
+type ChatSession = 
+ record {
+   customerId: opt principal;
+   customerName: opt text;
+   lastUpdated: nat;
+   messages: vec ChatMessage__1;
+   sessionId: text;
+   status: ChatStatus;
+ };
+type ChatMessage__1 = 
+ record {
+   fromCustomer: bool;
+   id: text;
+   isAI: bool;
+   sessionId: text;
+   "text": text;
+   timestamp: nat;
+ };
+type ChatMessage = 
+ record {
+   customerId: text;
+   customerName: text;
+   id: text;
+   message: text;
+   sender: text;
+   status: text;
+   timestamp: int;
+ };
+type CertificateOfAuthenticity = 
+ record {
+   batchNo: text;
+   createdAt: Timestamp;
+   materialComposition: text;
+   pdfUrl: text;
+   productName: text;
+   tensileStrength: text;
+   yarnDiameter: text;
+ };
+type COAInput = 
+ record {
+   batchNo: text;
+   materialComposition: text;
+   pdfUrl: text;
+   productName: text;
+   tensileStrength: text;
+   yarnDiameter: text;
+ };
+type BulkPricingTier = 
+ record {
+   id: nat;
+   minKg: float64;
+   pricePerKg: float64;
+   productId: ProductId;
+ };
+type BulkOrderInquiry = 
+ record {
+   companyName: text;
+   contactName: text;
+   createdAt: Timestamp;
+   email: text;
+   id: nat;
+   phone: text;
+   requirements: text;
+   status: InquiryStatus;
+ };
+type BulkInquiryInput = 
+ record {
+   companyName: text;
+   contactName: text;
+   email: text;
+   phone: text;
+   requirements: text;
+ };
+type AddressInput = 
+ record {
+   city: text;
+   isDefault: bool;
+   line1: text;
+   line2: text;
+   name: text;
+   phone: text;
+   pincode: text;
+   state: text;
+ };
+type Address = 
+ record {
+   city: text;
+   id: nat;
+   isDefault: bool;
+   line1: text;
+   line2: text;
+   name: text;
+   phone: text;
+   pincode: text;
+   state: text;
+ };
+type ActiveUserEntry = 
+ record {
+   email: text;
+   id: principal;
+   lastLogin: Timestamp;
+   lastSeen: Timestamp;
+   name: text;
+   role: text;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addAddress: (input: AddressInput) -> (Result_3);
+  addCOA: (input: COAInput) -> (Result_2);
+  adminReplyToChat: (customerId: text, message: text) -> (bool);
+  applyReferralCode: (code: text, orderTotal: float64) -> (Result_9);
+  assignCallerUserRole: (user: principal, role: UserRole__1) -> ();
+  cancelOrder: (orderId: nat) -> (Result);
+  confirmOrder: (id: nat) -> (Result);
+  createOrder: (input: OrderInput) -> (Result_3);
+  createProduct: (input: ProductInput) -> (Result_3);
+  createReferralCode: (input: ReferralCodeInput) -> (Result_2);
+  deleteAddress: (id: nat) -> (Result);
+  deleteProduct: (id: nat) -> (Result);
+  escalateChatToAdmin: (customerId: text) -> (bool);
+  getActiveSessionCount: () -> (nat) query;
+  getActiveUsers: () -> (Result_8) query;
+  getAdminNotifications: () -> (Result_6) query;
+  getAllChatSessions: () -> (vec ChatSession) query;
+  getAllChatThreads: () -> (vec ChatThread) query;
+  getAllOrders: () -> (vec Order) query;
+  getAllSampleRequests: () -> (vec SampleRequest) query;
+  getAllUsers: () -> (Result_4) query;
+  getBulkInquiries: () -> (Result_7) query;
+  getCOAByBatchNo: (batchNo: text) -> (opt CertificateOfAuthenticity) query;
+  getCallerUserRole: () -> (UserRole__1) query;
+  getChatSession: (sessionId: text) -> (opt ChatSession) query;
+  getChatThread: (customerId: text) -> (vec ChatMessage) query;
+  getDashboardStats: () -> (DashboardStats) query;
+  getEnhancedDashboardStats: () -> (EnhancedDashboardStats) query;
+  getMyNotifications: () -> (Result_6) query;
+  getMyOrders: () -> (vec Order) query;
+  getMySampleRequests: () -> (vec SampleRequest) query;
+  getOrder: (id: nat) -> (opt Order) query;
+  getProduct: (id: nat) -> (opt ProductWithTiers) query;
+  getProducts: () -> (vec ProductWithTiers) query;
+  getReferralCodes: () -> (vec ReferralCode) query;
+  getReorderReminder: () -> (opt ReorderReminder);
+  getRoleDistribution: () -> (Result_5) query;
+  getTaxSummary: (from: nat, to: nat) -> (TaxSummary) query;
+  getThemeSettings: () -> (ThemeSettings) query;
+  getUnreadAdminNotificationCount: () -> (Result_3) query;
+  getUnreadCount: () -> (nat) query;
+  getUserActivityLog: (userId: principal) ->
+   (vec record {
+          eventType: text;
+          timestamp: int;
+        }) query;
+  getUserProfile: () -> (opt UserProfile) query;
+  getUsersByRole: (role: text) -> (Result_4) query;
+  isCallerAdmin: () -> (bool) query;
+  markAdminNotificationRead: (id: nat) -> (Result);
+  markNotificationRead: (id: nat) -> (Result);
+  markThreadResolved: (customerId: text) -> (bool);
+  ping: () -> ();
+  publishTheme: () -> (bool);
+  recordUserLogin: () -> (Result);
+  registerUser: (name: text, email: text, phone: text) -> (Result);
+  saveDraftTheme: (settings: ThemeSettings) -> (bool);
+  sendAdminMessage: (sessionId: text, "text": text) -> (Result);
+  sendChatMessage: (customerId: text, customerName: text, message: text,
+   sender: text) -> (text);
+  sendCustomerMessage: (sessionId: text, "text": text) -> (Result);
+  setBulkPricingTiers: (productId: nat, tiers: vec TierInput) -> (Result);
+  startChatSession: () -> (text);
+  submitBulkInquiry: (input: BulkInquiryInput) -> (Result_3);
+  submitSampleRequest: (input: SampleRequestInput) -> (Result_2);
+  updateAddress: (id: nat, input: AddressInput) -> (Result);
+  updateChatStatus: (sessionId: text, status: ChatStatus) -> (Result);
+  updateInquiryStatus: (id: nat, status: InquiryStatus) -> (Result_1);
+  updateOrderStatus: (id: nat, status: OrderStatus, trackingId: opt text) ->
+   (Result);
+  updateProduct: (id: nat, input: ProductInput) -> (Result);
+  updateReorderProfile: (targetUser: principal, profile: ReorderProfile) ->
+   ();
+  updateSampleRequestStatus: (id: text, status: SampleStatus) -> (Result);
+  updateUserProfile: (name: text, phone: text) -> (Result);
+  updateUserRole: (userId: principal, role: UserRole) -> (Result);
+  validateReferralCode: (code: text) -> (opt ReferralCode) query;
+}

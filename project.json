@@ -1,0 +1,23 @@
+{
+  "overview": "Dhruv Monofil Store — a full-stack e-commerce and admin platform for premium monofilament yarns and industrial embroidery threads, featuring comprehensive order management, real-time admin tools, and a powerful site customization engine.",
+  "features": [
+    "Site Customization & Theme Manager with live preview and Save & Publish",
+    "Professional Business Overview dashboard with dual-axis interactive charts",
+    "User Management & Role Assignment with inline role editing",
+    "Brahmani Assistant chatbot on storefront and admin with live support escalation",
+    "Google OAuth login, order management, invoices, COA batch verifier",
+    "GST tax filing portal, predictive reorder reminders, packing slip generator"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "textile",
+    "e-commerce",
+    "admin-dashboard",
+    "role-management",
+    "live-chat",
+    "theme-customization",
+    "recharts",
+    "b2b"
+  ],
+  "last_updated": "2026-05-25T16:20:44.850Z"
+}
